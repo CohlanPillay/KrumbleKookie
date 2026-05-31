@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krumble SA — Thick. Stuffed. Unapologetic.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #FAF6EE;
+    --brown: #2C1A0E;
+    --caramel: #C4742A;
+    --caramel-light: #E8A96A;
+    --chocolate: #5C2E0A;
+    --warm-white: #FFF9F2;
+    --text-muted: #7A5C3E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(250,246,238,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(196,116,42,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--brown);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--caramel); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--caramel); }
+  .nav-cta {
+    background: var(--brown); color: var(--cream) !important;
+    padding: 0.6rem 1.4rem; border-radius: 2px !important;
+  }
+  .nav-cta:hover { background: var(--caramel) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem 2rem 4rem 4rem;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(196,116,42,0.12); color: var(--caramel);
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 2px; margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--caramel); border-radius: 50%; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900; line-height: 1.0;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { color: var(--caramel); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300; color: var(--text-muted);
+    line-height: 1.7; max-width: 440px; margin-bottom: 2.5rem;
+  }
+  .hero-sub strong { color: var(--brown); font-weight: 500; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--brown); color: var(--cream);
+    padding: 0.9rem 2.2rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--caramel); transform: translateY(-1px); }
+  .btn-secondary {
+    color: var(--brown); padding: 0.9rem 0;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border-bottom: 1.5px solid var(--caramel);
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--caramel); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid rgba(196,116,42,0.2);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--caramel); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  .hero-right {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    background: var(--chocolate);
+    overflow: hidden;
+  }
+  .hero-img-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+    padding: 2rem; width: 100%; height: 100%;
+    align-content: center;
+  }
+  .cookie-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    transition: transform 0.3s, background 0.3s;
+    cursor: pointer;
+  }
+  .cookie-card:hover { transform: scale(1.04); background: rgba(255,255,255,0.1); }
+  .cookie-card:nth-child(1) { margin-top: 2rem; }
+  .cookie-card:nth-child(3) { margin-top: -1rem; }
+  .cookie-emoji { font-size: 3.5rem; display: block; margin-bottom: 0.8rem; }
+  .cookie-name { font-family: 'Playfair Display', serif; color: #FAF6EE; font-size: 0.95rem; font-weight: 700; }
+  .cookie-price { color: var(--caramel-light); font-size: 0.8rem; margin-top: 0.3rem; font-weight: 500; }
+  .hero-right-label {
+    position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    color: rgba(250,246,238,0.4); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--caramel); overflow: hidden;
+    padding: 0.8rem 0;
+  }
+  .marquee-inner {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream); font-size: 0.95rem; font-weight: 700;
+    padding: 0 2rem;
+    display: inline-flex; align-items: center; gap: 1rem;
+  }
+  .marquee-item::after { content: '◆'; font-size: 0.5rem; opacity: 0.6; margin-left: 1rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--caramel); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--brown); margin-bottom: 1.2rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--text-muted); line-height: 1.7;
+    max-width: 540px;
+  }
+
+  /* MENU */
+  .menu-section { background: var(--warm-white); }
+  .menu-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .menu-item {
+    background: var(--cream);
+    border: 1px solid rgba(196,116,42,0.15);
+    border-radius: 4px; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .menu-item:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(44,26,14,0.12); }
+  .menu-item-img {
+    height: 160px; background: var(--chocolate);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative;
+  }
+  .menu-item-img::after {
+    content: attr(data-badge);
+    position: absolute; top: 0.75rem; right: 0.75rem;
+    background: var(--caramel); color: var(--cream);
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.06em;
+    padding: 0.25rem 0.6rem; border-radius: 2px; text-transform: uppercase;
+  }
+  .menu-item-body { padding: 1.2rem; }
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700; color: var(--brown); margin-bottom: 0.4rem;
+  }
+  .menu-item-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem; }
+  .menu-item-footer { display: flex; justify-content: space-between; align-items: center; }
+  .menu-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--caramel); }
+  .menu-size { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .add-btn {
+    width: 30px; height: 30px;
+    background: var(--brown); color: var(--cream);
+    border: none; border-radius: 2px; cursor: pointer;
+    font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .add-btn:hover { background: var(--caramel); }
+
+  /* WHY */
+  .why-section { background: var(--brown); }
+  .why-section .section-label { color: var(--caramel-light); }
+  .why-section .section-title { color: var(--cream); }
+  .why-section .section-sub { color: rgba(250,246,238,0.6); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; margin-top: 3rem;
+  }
+  .why-card {
+    padding: 2rem;
+    border: 1px solid rgba(250,246,238,0.1);
+    border-radius: 4px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .why-card:hover { border-color: rgba(196,116,42,0.4); background: rgba(196,116,42,0.05); }
+  .why-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .why-title { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .why-text { font-size: 0.85rem; color: rgba(250,246,238,0.55); line-height: 1.7; }
+
+  /* REVIEWS */
+  .reviews-section { background: var(--cream); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .review-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(196,116,42,0.12);
+    border-radius: 4px; padding: 1.5rem;
+    transition: transform 0.2s;
+  }
+  .review-card:hover { transform: translateY(-2px); }
+  .review-stars { color: var(--caramel); font-size: 0.85rem; margin-bottom: 0.75rem; letter-spacing: 2px; }
+  .review-text { font-size: 0.9rem; color: var(--brown); line-height: 1.65; font-style: italic; margin-bottom: 1rem; }
+  .review-author { font-size: 0.75rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .reviews-badge { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+  .reviews-big-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: var(--caramel); line-height: 1; }
+  .reviews-source { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* ORDER */
+  .order-section { background: var(--caramel); text-align: center; }
+  .order-section .section-title { color: var(--cream); }
+  .order-section .section-sub { color: rgba(255,255,255,0.75); margin: 0 auto 2.5rem; }
+  .order-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: var(--cream); color: var(--brown);
+    padding: 0.9rem 2.2rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-white:hover { background: var(--brown); color: var(--cream); transform: translateY(-1px); }
+  .btn-outline-white {
+    border: 1.5px solid rgba(255,255,255,0.6); color: var(--cream);
+    padding: 0.9rem 2.2rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-outline-white:hover { border-color: var(--cream); background: rgba(255,255,255,0.1); }
+  .order-info {
+    display: flex; gap: 3rem; justify-content: center; margin-top: 3rem;
+    padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.25);
+    flex-wrap: wrap;
+  }
+  .order-info-item { text-align: center; }
+  .order-info-val { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.1rem; font-weight: 700; }
+  .order-info-key { font-size: 0.7rem; color: rgba(255,255,255,0.65); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown); color: rgba(250,246,238,0.5);
+    padding: 3rem 4rem;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--cream); margin-bottom: 0.75rem; }
+  .footer-logo span { color: var(--caramel); }
+  .footer-desc { font-size: 0.8rem; line-height: 1.65; max-width: 240px; }
+  .footer-heading { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--caramel-light); margin-bottom: 1rem; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { color: rgba(250,246,238,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--caramel-light); }
+  .footer-bottom {
+    background: var(--brown); border-top: 1px solid rgba(250,246,238,0.08);
+    padding: 1.2rem 4rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(250,246,238,0.3); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { min-height: 300px; }
+    .why-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero-left { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Krumble<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#why">Our Story</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#order" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Cape Town's Finest</div>
+    <h1 class="hero-title">
+      Thick.<br>
+      Stuffed.<br>
+      <em>Unapologetic.</em>
+    </h1>
+    <p class="hero-sub">
+      New York–style oversized cookies baked in Cape Town.
+      <strong>125g &amp; 140g</strong> of real ingredients, real flavour — for people who refuse average.
+    </p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">Order Now</a>
+      <a href="#menu" class="btn-secondary">See the Menu</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5.0</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">146+</div>
+        <div class="stat-label">Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">R45</div>
+        <div class="stat-label">Starting Price</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="cookie-card">
+        <span class="cookie-emoji">🍪</span>
+        <div class="cookie-name">Chocolate Chip</div>
+        <div class="cookie-price">R 45</div>
+      </div>
+      <div class="cookie-card">
+        <span class="cookie-emoji">🔴</span>
+        <div class="cookie-name">Red Velvet</div>
+        <div class="cookie-price">R 55</div>
+      </div>
+      <div class="cookie-card">
+        <span class="cookie-emoji">🤎</span>
+        <div class="cookie-name">Triple Choc</div>
+        <div class="cookie-price">R 45</div>
+      </div>
+      <div class="cookie-card">
+        <span class="cookie-emoji">🥜</span>
+        <div class="cookie-name">Peanut Butter</div>
+        <div class="cookie-price">R 55</div>
+      </div>
+    </div>
+    <div class="hero-right-label">Explore the flavours</div>
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Thick &amp; Gooey</span>
+    <span class="marquee-item">New York Style</span>
+    <span class="marquee-item">Real Ingredients</span>
+    <span class="marquee-item">No Tiny Portions</span>
+    <span class="marquee-item">Cape Town Baked</span>
+    <span class="marquee-item">125g &amp; 140g</span>
+    <span class="marquee-item">Thick &amp; Gooey</span>
+    <span class="marquee-item">New York Style</span>
+    <span class="marquee-item">Real Ingredients</span>
+    <span class="marquee-item">No Tiny Portions</span>
+    <span class="marquee-item">Cape Town Baked</span>
+    <span class="marquee-item">125g &amp; 140g</span>
+  </div>
+</div>
+
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-label">The Menu</div>
+      <h2 class="section-title">Pick Your Poison</h2>
+    </div>
+    <a href="https://krumble.co.za" class="btn-primary">Full Menu &rarr;</a>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-item-img" data-badge="OG">🍪</div>
+      <div class="menu-item-body">
+        <div class="menu-item-name">Chocolate Chip</div>
+        <div class="menu-item-desc">Golden on the outside, impossibly soft on the inside. The one that started it all.</div>
+        <div class="menu-item-footer">
+          <div><div class="menu-price">R 45</div><div class="menu-size">140g · NY Style</div></div>
+          <button class="add-btn" onclick="window.open('https://krumble.co.za','_blank')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-img" data-badge="Popular">🔴</div>
+      <div class="menu-item-body">
+        <div class="menu-item-name">Red Velvet</div>
+        <div class="menu-item-desc">Cracked open to reveal a molten cream cheese centre. Impossible to eat just one.</div>
+        <div class="menu-item-footer">
+          <div><div class="menu-price">R 55</div><div class="menu-size">140g · NY Style</div></div>
+          <button class="add-btn" onclick="window.open('https://krumble.co.za','_blank')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-img" data-badge="Intense">🤎</div>
+      <div class="menu-item-body">
+        <div class="menu-item-name">Triple Chocolate</div>
+        <div class="menu-item-desc">Gooey, messy, and totally unashamed. Three kinds of chocolate, zero regrets.</div>
+        <div class="menu-item-footer">
+          <div><div class="menu-price">R 45</div><div class="menu-size">140g · NY Style</div></div>
+          <button class="add-btn" onclick="window.open('https://krumble.co.za','_blank')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-img" data-badge="Bold">🥜</div>
+      <div class="menu-item-body">
+        <div class="menu-item-name">Peanut Butter</div>
+        <div class="menu-item-desc">Salty-sweet perfection. Premium peanut butter packed into every single bite.</div>
+        <div class="menu-item-footer">
+          <div><div class="menu-price">R 55</div><div class="menu-size">140g · NY Style</div></div>
+          <button class="add-btn" onclick="window.open('https://krumble.co.za','_blank')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-img" data-badge="Premium">🎂</div>
+      <div class="menu-item-body">
+        <div class="menu-item-name">Birthday Cake</div>
+        <div class="menu-item-desc">Funfetti vibes, stuffed with frosting. Every day deserves a celebration.</div>
+        <div class="menu-item-footer">
+          <div><div class="menu-price">R 45</div><div class="menu-size">125g · NY Style</div></div>
+          <button class="add-btn" onclick="window.open('https://krumble.co.za','_blank')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-img" data-badge="Upgrade">🍫</div>
+      <div class="menu-item-body">
+        <div class="menu-item-name">Biscoff</div>
+        <div class="menu-item-desc">Same category as a biscuit. Completely different league. Speculoos on steroids.</div>
+        <div class="menu-item-footer">
+          <div><div class="menu-price">R 55</div><div class="menu-size">140g · NY Style</div></div>
+          <button class="add-btn" onclick="window.open('https://krumble.co.za','_blank')">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-section" id="why">
+  <div class="section-label">Why Krumble</div>
+  <h2 class="section-title" style="color: var(--cream);">We Bake Like We Mean It</h2>
+  <p class="section-sub">No shortcuts. No pretending. Just proper, oversized New York–style cookies that make an impression.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">⚖️</span>
+      <div class="why-title">Real Weight, Real Cookies</div>
+      <div class="why-text">Every Krumble cookie is 125g or 140g. That's not a typo — it's the whole point. No snack-sized disappointment here.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🌾</span>
+      <div class="why-title">Real Ingredients Only</div>
+      <div class="why-text">We use proper butter, real chocolate, quality fillings — no filler, no compromise. You taste the difference with the first bite.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🏙️</span>
+      <div class="why-title">New York Soul, Cape Town Heart</div>
+      <div class="why-text">The thick, gooey NY-style cookie — made right here in Sunningdale, Cape Town. Local bakery, world-class standard.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">📦</span>
+      <div class="why-title">Order Collection &amp; Delivery</div>
+      <div class="why-text">Can't make it to us? We come to you. Order online for delivery, or swing by for collection — fresh every time.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">⭐</span>
+      <div class="why-title">Perfect 5-Star Rating</div>
+      <div class="why-text">146 Google reviews, all 5 stars. Not because we asked nicely — because the cookies speak for themselves.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🎁</span>
+      <div class="why-title">Perfect for Gifting</div>
+      <div class="why-text">Birthdays, thank-yous, corporate gifts, or just because — a Krumble box says exactly what you mean, without the words.</div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section" id="reviews">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <div class="section-label">Customer Love</div>
+      <h2 class="section-title">People Are Talking</h2>
+    </div>
+    <div class="reviews-badge">
+      <div class="reviews-big-num">5.0</div>
+      <div>
+        <div style="color: var(--caramel); font-size: 1rem; letter-spacing: 3px;">★★★★★</div>
+        <div class="reviews-source">146 Google Reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"These are not just cookies — they're an experience. The Red Velvet is out of this world. I've been back three times this month already."</div>
+      <div class="review-author">— Sarah M., Cape Town</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Ordered a box for my team at work. They were gone in 20 minutes. Everyone wants to know where they're from. Already ordered again."</div>
+      <div class="review-author">— Thabo K., Bellville</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"The Triple Chocolate is absolutely insane. Thick, warm, gooey — exactly what a cookie should be. Worth every cent and then some."</div>
+      <div class="review-author">— Anke V., Sunningdale</div>
+    </div>
+  </div>
+</section>
+
+<section class="order-section" id="order">
+  <div class="section-label" style="color: rgba(255,255,255,0.6);">Ready to Order?</div>
+  <h2 class="section-title">Resistance Won't Last.</h2>
+  <p class="section-sub">Place your order online for delivery or collection. Cape Town's best oversized cookies, made fresh for you.</p>
+  <div class="order-btns">
+    <a href="https://krumble.co.za" class="btn-white">Order Online</a>
+    <a href="tel:0686418686" class="btn-outline-white">Call Us: 068 641 8686</a>
+  </div>
+  <div class="order-info">
+    <div class="order-info-item">
+      <div class="order-info-val">R27, Sunningdale</div>
+      <div class="order-info-key">Corner Berkshire Blvd, Cape Town</div>
+    </div>
+    <div class="order-info-item">
+      <div class="order-info-val">Mon–Sat: 9am–8pm</div>
+      <div class="order-info-key">Sun: 9am–8pm</div>
+    </div>
+    <div class="order-info-item">
+      <div class="order-info-val">Collection &amp; Delivery</div>
+      <div class="order-info-key">Both options available</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">Krumble<span>.</span></div>
+    <p class="footer-desc">Cape Town's premium New York–style stuffed cookie bakery. Thick, gooey, unapologetic — baked with real ingredients for people who refuse average.</p>
+  </div>
+  <div>
+    <div class="footer-heading">Quick Links</div>
+    <ul class="footer-links">
+      <li><a href="#menu">Our Menu</a></li>
+      <li><a href="#why">Our Story</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="https://krumble.co.za">Order Online</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-heading">Find Us</div>
+    <ul class="footer-links">
+      <li><a href="https://www.instagram.com/krumblesa/">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@krumblesa">TikTok</a></li>
+      <li><a href="https://www.facebook.com/krumblesa">Facebook</a></li>
+      <li><a href="https://x.com/krumblesa">X / Twitter</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>&copy; 2026 Krumble SA. All rights reserved. Sunningdale, Cape Town.</p>
+  <p>krumble.co.za</p>
+</div>
+
+</body>
+</html>
